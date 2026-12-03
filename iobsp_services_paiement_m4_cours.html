@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cours — Cartes, virements, prélèvements et TIP</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}
+.enc p,.cols p{margin:6px 0}.enc.ok{background:#F1F7F3;border-left-color:var(--ok)}.enc.ok .t{color:var(--ok)}
+.cols{display:grid;gap:14px;margin:16px 0}.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}.cols.c5,.cols.c6{grid-template-columns:repeat(3,1fr)}
+.cols>div>.enc{margin:0;height:100%}.cols table{margin:0}
+p.src{font-size:12.5px;color:var(--gris-moyen);line-height:1.5}
+td,th{vertical-align:top}
+@media(max-width:760px){.cols.c2,.cols.c3,.cols.c4,.cols.c5,.cols.c6{grid-template-columns:1fr}}
+table.frise{table-layout:fixed;font-size:13px}.enc h3{margin:2px 0 8px;font-family:Georgia,serif;color:var(--prune-fonce);font-size:16px}
+.cols>div>.enc{margin:0}
+td:first-child{white-space:normal}td p,th p{margin:0}ul{padding-left:22px}li{margin:4px 0}</style></head><body>
+<header class="bandeau"><div class="wrap"><div class="chapitre">IOBSP Niveau 2 · Bloc 2<span>/</span>Journée 2 — Services de paiement<span>/</span>Module 4</div><h1>Cartes, virements, prélèvements et TIP</h1><p class="sous">Programme officiel — module B.3 · Durée estimée : 1 h · Journée 2 — Services de paiement</p></div></header>
+<main class="wrap">
+
+<div class="enc ok"><span class="t">OBJECTIFS DE LA SÉQUENCE</span><p>1. Distinguer les types de cartes et connaître le régime de l'irrévocabilité du paiement par carte.</p><p>2. Restituer les délais d'exécution du virement, et le régime du virement instantané.</p><p>3. Expliquer le mandat de prélèvement SEPA et les deux délais de contestation : 8 semaines et 13 mois.</p><p>4. Situer le TIP SEPA et le paiement sans contact.</p></div>
+<h2><span class="num">1</span>La carte</h2>
+<p>La carte est l'instrument le plus utilisé en France. Sous un même objet coexistent des produits juridiquement très différents, et le client les confond constamment.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Type de carte</strong></th>
+<th><strong>Ce qu'elle est</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carte de débit — immédiat</td>
+<td>Chaque opération débite le compte au fil de l'eau. Aucun crédit.</td>
+</tr>
+<tr>
+<td>Carte de débit — différé</td>
+<td>Les opérations sont cumulées et débitées à date fixe. Attention : ce n'est pas un crédit à la consommation au sens du code de la consommation, mais une facilité de paiement.</td>
+</tr>
+<tr>
+<td>Carte de crédit</td>
+<td>Adossée à un crédit renouvelable. Là, c'est un vrai crédit — avec le régime protecteur qui l'accompagne. Vu en J3.</td>
+</tr>
+<tr>
+<td>Carte à autorisation systématique</td>
+<td>Chaque opération est soumise à l'interrogation du solde. C'est la carte de l'offre spécifique clientèle fragile et des services bancaires de base.</td>
+</tr>
+<tr>
+<td>Carte prépayée</td>
+<td>Chargée à l'avance, elle repose le plus souvent sur de la monnaie électronique.</td>
+</tr>
+</tbody>
+</table>
+<div class="enc"><span class="t">À RETENIR</span><h3>L'irrévocabilité — le principe qui surprend le client</h3><p>L'ordre de paiement donné par carte est irrévocable : le payeur ne peut pas le révoquer une fois qu'il l'a donné au bénéficiaire ou transmis par lui. Autrement dit, on ne « fait pas opposition » à un paiement par carte parce qu'on est mécontent d'un achat. L'opposition n'est possible que dans des cas limitativement énumérés : perte, vol, utilisation frauduleuse de la carte ou des données, et ouverture d'une procédure de sauvegarde, de redressement ou de liquidation judiciaire du bénéficiaire. Le litige commercial n'en fait pas partie — il se règle avec le commerçant, ou par la procédure de chargeback, qui est contractuelle et non légale.</p></div>
+<p>L'opposition se fait auprès de l'émetteur ou de l'entité désignée par lui, sans délai après la connaissance de la perte, du vol ou de l'utilisation frauduleuse. Elle emporte une conséquence majeure : après l'opposition, le payeur ne supporte aucune conséquence financière, sauf agissement frauduleux de sa part. Le régime complet — franchise de 50 €, délais, négligence grave — est étudié en séquence 6.</p>
+<h2><span class="num">2</span>Le virement</h2>
+<p>Le virement est l'ordre donné par le payeur à son propre prestataire de transférer des fonds vers le compte d'un bénéficiaire. L'initiative est celle du payeur : c'est ce qui le distingue du prélèvement.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Type</strong></th>
+<th><strong>Délai d'exécution</strong></th>
+<th><strong>Particularités</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SCT — virement SEPA classique</strong></td>
+<td>Un jour ouvrable au maximum à compter de la réception de l'ordre. Deux jours ouvrables si l'ordre est donné sur support papier.</td>
+<td>Révocable tant qu'il n'a pas été reçu par le prestataire du bénéficiaire, dans les conditions prévues par la convention.</td>
+</tr>
+<tr>
+<td><strong>SCT Inst — virement instantané</strong></td>
+<td>Dix secondes au maximum, 24 heures sur 24, tous les jours de l'année.</td>
+<td>Gratuité imposée depuis le 9 janvier 2025 : les frais ne peuvent excéder ceux d'un virement classique. Toute banque proposant le virement classique doit proposer l'instantané. IRRÉVOCABLE une fois les fonds crédités.</td>
+</tr>
+<tr>
+<td><strong>Virement permanent</strong></td>
+<td>Ordre répétitif, exécuté à échéances convenues.</td>
+<td>Révocable pour l'avenir.</td>
+</tr>
+</tbody>
+</table>
+<p>Depuis le 9 octobre 2025, la vérification du bénéficiaire — VoP — s'applique à tout virement SEPA en zone euro, classique ou instantané : la banque du payeur interroge automatiquement celle du bénéficiaire pour vérifier la concordance du nom saisi et de l'IBAN, et confirme, signale une correspondance approchante ou alerte. La vérification est gratuite, et s'applique quel que soit le canal — application mobile, automate, espace client, guichet.</p>
+<div class="enc al"><span class="t">POINT DE VIGILANCE</span><h3>L'irrévocabilité de l'instantané et la fraude</h3><p>Le virement instantané est irrévocable dès que les fonds sont crédités : il n'y a pas de retour en arrière. C'est ce qui fait de lui l'instrument privilégié de la fraude au faux conseiller bancaire — le client est manipulé pour virer lui-même les fonds. Aujourd'hui, cette fraude « autorisée » n'ouvre pas droit au remboursement de plein droit : l'opération a bien été autorisée par le payeur. C'est précisément l'un des apports attendus du règlement PSR, qui prévoit de la traiter comme une opération non autorisée. En attendant, la seule protection est la mise en garde — et sa trace.</p></div>
+<h2><span class="num">3</span>Le prélèvement SEPA</h2>
+<p>Le prélèvement inverse l'initiative : c'est le bénéficiaire — le créancier — qui déclenche l'opération, en vertu d'un mandat que le payeur lui a signé. Cette inversion explique tout le régime protecteur qui l'entoure.</p>
+<h2>Le mandat</h2>
+<p>Le mandat de prélèvement SEPA est signé par le débiteur et remis au créancier — et non à la banque, contrairement à ce que croient la plupart des clients. Il porte une double autorisation : celle donnée au créancier d'émettre des ordres de prélèvement, et celle donnée à la banque du débiteur de débiter le compte. Il comporte une référence unique de mandat (RUM) et l'identifiant créancier SEPA (ICS) du bénéficiaire. Un mandat non utilisé pendant 36 mois devient caduc.</p>
+<h2>Les deux régimes</h2>
+<table>
+
+<thead>
+<tr>
+<th></th>
+<th><strong>SDD Core</strong></th>
+<th><strong>SDD B2B</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pour qui</strong></td>
+<td>Tout débiteur, y compris les particuliers.</td>
+<td>Entre professionnels uniquement — le débiteur ne peut pas être un consommateur.</td>
+</tr>
+<tr>
+<td><strong>Remboursement</strong></td>
+<td>Droit au remboursement inconditionnel pendant 8 semaines à compter du débit, sans avoir à se justifier.</td>
+<td>Aucun remboursement après débit : le débiteur professionnel renonce à ce droit.</td>
+</tr>
+<tr>
+<td><strong>Vérification du mandat</strong></td>
+<td>Pas de vérification préalable par la banque du débiteur.</td>
+<td>La banque du débiteur vérifie le mandat avant tout débit.</td>
+</tr>
+</tbody>
+</table>
+<div class="enc"><span class="t">À RETENIR</span><h3>Les deux délais à ne jamais confondre</h3><p>8 semaines : le prélèvement est AUTORISÉ — le mandat existe — mais le débiteur en demande le remboursement. Il n'a pas à se justifier, et la banque le rembourse dans un délai de dix jours ouvrables. 13 mois : le prélèvement est NON AUTORISÉ — il n'y a pas de mandat, ou le mandat est faux. On bascule alors dans le régime général de l'opération non autorisée des articles L. 133-18 et suivants, avec un remboursement immédiat. La question à poser au client est donc toujours la même : « avez-vous signé un mandat ? »</p></div>
+<p>Le débiteur dispose par ailleurs de moyens préventifs : il peut révoquer le mandat auprès du créancier, s'opposer à un prélèvement déterminé auprès de sa banque avant son exécution, ou demander une liste blanche ou noire de créanciers, ainsi qu'un plafonnement.</p>
+<h2><span class="num">4</span>Le TIP SEPA</h2>
+<p>Le TIP SEPA — titre interbancaire de paiement — est une figure intermédiaire, souvent mal comprise. Le créancier adresse au débiteur un titre pré-rempli ; le débiteur le date, le signe et le renvoie, en y joignant un RIB lors du premier usage. Le paiement est ensuite exécuté comme un prélèvement.</p>
+<p>La différence essentielle avec le prélèvement tient à la portée du consentement : le mandat de prélèvement est permanent, tandis que le TIP vaut autorisation pour une échéance déterminée. Le débiteur garde donc la main opération par opération — ce qui explique la persistance de cet instrument pour les avis d'imposition, les factures d'énergie ou les cotisations, auprès d'une clientèle qui refuse le prélèvement automatique.</p>
+<h2><span class="num">5</span>Le sans contact et le paiement mobile</h2>
+<p>Le paiement sans contact repose sur la technologie NFC et sur une exemption d'authentification forte, admise pour les paiements de faible montant. Deux limites l'encadrent : un plafond par opération, et un plafond cumulé au-delà duquel l'authentification forte redevient obligatoire — la carte demande alors le code. Les montants sont fixés par la réglementation européenne et peuvent évoluer ; vérifiez-les avant de les citer à un client.</p>
+<p>Le paiement mobile, lui, repose le plus souvent sur la tokenisation : le numéro de carte est remplacé par un jeton propre à l'appareil. L'authentification est assurée par le téléphone — empreinte, visage, code —, ce qui satisfait l'exigence de deux facteurs indépendants. Le régime juridique reste celui de la carte : c'est le même instrument, sous une autre forme.</p>
+<h2>L'essentiel de la séquence</h2>
+<ol type="1">
+<li><p>Le paiement par carte est irrévocable : l'opposition n'est possible que pour perte, vol, utilisation frauduleuse ou procédure collective du bénéficiaire.</p></li>
+<li><p>Le litige commercial n'est pas un motif d'opposition.</p></li>
+<li><p>Virement SEPA classique : un jour ouvrable ; deux jours ouvrables sur support papier. Instantané : dix secondes, gratuit depuis le 9 janvier 2025.</p></li>
+<li><p>Vérification du bénéficiaire (VoP) obligatoire depuis le 9 octobre 2025 sur tout virement SEPA en zone euro.</p></li>
+<li><p>Le mandat de prélèvement est remis au créancier, pas à la banque. Il porte un RUM et l'ICS du créancier.</p></li>
+<li><p>Prélèvement : 8 semaines de remboursement inconditionnel s'il est autorisé ; 13 mois s'il ne l'est pas.</p></li>
+</ol>
+<div class="enc"><span class="t">CE QUI TOMBE À L'EXAMEN</span><p>1. Les quatre cas d'opposition : perte, vol, utilisation frauduleuse, procédure collective du bénéficiaire. Pas le litige commercial.</p><p>2. 8 semaines = prélèvement autorisé, remboursement inconditionnel sous 10 jours ouvrables. 13 mois = prélèvement non autorisé.</p><p>3. Le mandat de prélèvement se remet au créancier — erreur classique du client qui l'adresse à sa banque.</p><p>4. SDD B2B : pas de remboursement après débit, et vérification du mandat par la banque du débiteur.</p><p>5. Le virement instantané est irrévocable une fois les fonds crédités.</p></div>
+<div class="enc ok"><span class="t">Et maintenant</span><p>Faites l&#x27;exercice d&#x27;entraînement du module : il porte sur les mêmes notions. Passez ensuite au QCM du module.</p></div>
+</main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
